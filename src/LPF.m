@@ -1,0 +1,6 @@
+function [y] = LPF(y,fs)
+    filt=designfilt('lowpassiir','FilterOrder',12,...
+    'stopbandFrequency',500,...
+    'sampleRate',fs);
+    y=filter(filt,y);
+end
